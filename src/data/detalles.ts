@@ -38,7 +38,8 @@ const es: Record<string, ProjectDetail> = {
       'Vista previa al compartir en cada ficha (Open Graph con imagen de 1200×630) y botón «Consultar por WhatsApp».',
       'Panel para celular y escritorio: publicar con fotos que se comprimen en el navegador, vender, reservar, ocultar y deshacer.',
       'Usuarios con roles y permisos verificados en la API, invitación por correo y un usuario demo de solo lectura.',
-      'Historial de cambios y reportes de ventas, tiempo en venta y consultas por WhatsApp.',
+      'Tiquetes de interés: cada consulta por WhatsApp lleva un código que abre un tiquete, y desde el panel se cierra como vendido, reservado o no vendido.',
+      'Historial de cambios, reportes de ventas y consultas, texto listo para pegar en Facebook Marketplace y etiquetas con código QR.',
       'Más de 550 pruebas automáticas con pytest, Vitest y Playwright, y Lighthouse en el CI con Accesibilidad y SEO en 100.',
     ],
     challenges: [
@@ -62,8 +63,8 @@ const es: Record<string, ProjectDetail> = {
         id: 'panel', title: 'El panel', shots: [
           { file: 'panel-listado-1280.jpg', alt: 'Tabla de artículos del panel con estados y acciones', caption: 'Artículos con su estado y acciones rápidas: vender, reservar, ocultar y compartir.' },
           { file: 'panel-formulario-1280.jpg', alt: 'Formulario para publicar un auto con fotos', caption: 'Formulario de un auto: las fotos se comprimen en el navegador y suben a Cloudinary.' },
-          { file: 'reportes-escritorio-claro.jpg', alt: 'Reportes de ventas por mes, más vistos y más consultados', caption: 'Reportes: ventas por mes, días en venta y consultas por WhatsApp.' },
-          { file: 'historial-escritorio-oscuro.jpg', alt: 'Historial de cambios del inventario en modo oscuro', caption: 'Historial de cambios, aquí en modo oscuro.' },
+          { file: 'panel-tiquetes-1280.jpg', alt: 'Tiquetes de interés abiertos con su código, auto y acciones', caption: 'Tiquetes: cada consulta por WhatsApp trae su código y se cierra sin ir al inventario.' },
+          { file: 'panel-reportes-1280.jpg', alt: 'Reportes de ventas por mes, más vistos y más consultados', caption: 'Reportes: ventas por mes, días en venta, lo más visto y lo más consultado por WhatsApp.' },
         ],
       },
     ],
@@ -280,7 +281,8 @@ const en: Record<string, ProjectDetail> = {
       'Link previews on every detail page (Open Graph with a 1200×630 image) and an “Ask on WhatsApp” button.',
       'Dashboard for phone and desktop: publish with photos compressed in the browser, sell, reserve, hide and undo.',
       'Users with roles and permissions enforced by the API, email invitations and a read-only demo user.',
-      'Change history and reports on sales, time on sale and WhatsApp inquiries.',
+      'Inquiry tickets: every WhatsApp inquiry carries a code that opens a ticket, which the dashboard closes as sold, reserved or not sold.',
+      'Change history, sales and inquiry reports, ready-to-paste text for Facebook Marketplace and QR code labels.',
       'Over 550 automated tests with pytest, Vitest and Playwright, plus Lighthouse in CI with Accessibility and SEO at 100.',
     ],
     challenges: [
@@ -304,8 +306,8 @@ const en: Record<string, ProjectDetail> = {
         id: 'panel', title: 'The dashboard', shots: [
           { file: 'panel-listado-1280.jpg', alt: 'Dashboard table of items with status and actions', caption: 'Items with their status and quick actions: sell, reserve, hide and share.' },
           { file: 'panel-formulario-1280.jpg', alt: 'Form to publish a car with photos', caption: 'Car form: photos are compressed in the browser and uploaded to Cloudinary.' },
-          { file: 'reportes-escritorio-claro.jpg', alt: 'Reports with monthly sales, most viewed and most asked about', caption: 'Reports: monthly sales, days on sale and WhatsApp inquiries.' },
-          { file: 'historial-escritorio-oscuro.jpg', alt: 'Inventory change history in dark mode', caption: 'Change history, shown here in dark mode.' },
+          { file: 'panel-tiquetes-1280.jpg', alt: 'Open inquiry tickets with their code, car and actions', caption: 'Tickets: every WhatsApp inquiry brings its code and is closed without opening the inventory.' },
+          { file: 'panel-reportes-1280.jpg', alt: 'Reports with monthly sales, most viewed and most asked about', caption: 'Reports: monthly sales, days on sale, most viewed and most asked about.' },
         ],
       },
     ],
