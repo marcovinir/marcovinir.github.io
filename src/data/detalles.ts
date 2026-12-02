@@ -22,9 +22,53 @@ export type ProjectDetail = {
 
 const coffeeStack = ['React', 'TypeScript', 'Vite', 'Spring Boot', 'Java', 'PostgreSQL', 'Flyway', 'Render', 'Neon'];
 const rivalmonStack = ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Zustand', 'Node.js', 'Express', 'Socket.io', 'Prisma', 'PostgreSQL', 'Vitest', 'Playwright', 'Render', 'Neon'];
+const garajeStack = ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Python', 'Django', 'Django REST Framework', 'PostgreSQL', 'Supabase', 'Cloudinary', 'Vercel', 'pytest', 'Vitest', 'Playwright', 'GitHub Actions'];
 const oraStack = ['C#', '.NET 8', 'Windows Forms', 'Oracle 21c XE', 'ODP.NET', 'Data Pump', 'ScottPlot', 'xUnit'];
 
 const es: Record<string, ProjectDetail> = {
+  'garaje-ruta': {
+    name: 'Garaje Ruta',
+    intro: [
+      'Catálogo web y panel de administración para un patio ficticio que vende autos usados y repuestos y que hasta ahora dependía de Facebook Marketplace.',
+      'Cada auto tiene su propia página, que al compartirla por WhatsApp se ve con foto, título y precio, y el comprador consulta con un clic. Desde el panel se publica con fotos tomadas con el celular, se marca lo vendido y se revisan reportes. Todos los datos son de ejemplo.',
+    ],
+    role: 'Lo desarrollé de punta a punta: requerimientos, diseño, frontend, backend, base de datos, pruebas y despliegue.',
+    features: [
+      'Web pública renderizada en el servidor con Next.js: inicio, listados con filtros en la URL, búsqueda tolerante a errores y ficha con galería.',
+      'Vista previa al compartir en cada ficha (Open Graph con imagen de 1200×630) y botón «Consultar por WhatsApp».',
+      'Panel para celular y escritorio: publicar con fotos que se comprimen en el navegador, vender, reservar, ocultar y deshacer.',
+      'Usuarios con roles y permisos verificados en la API, invitación por correo y un usuario demo de solo lectura.',
+      'Historial de cambios y reportes de ventas, tiempo en venta y consultas por WhatsApp.',
+      'Más de 550 pruebas automáticas con pytest, Vitest y Playwright, y Lighthouse en el CI con Accesibilidad y SEO en 100.',
+    ],
+    challenges: [
+      { title: 'Vender sin pasarse', text: 'Cada venta bloquea la fila en PostgreSQL; si otra persona vendió la última unidad, el panel lo avisa y nunca se vende de más.' },
+      { title: 'Páginas rápidas y al día', text: 'Las páginas públicas se guardan en caché y Django le avisa a Next.js qué cambió: un auto vendido sale de la web en menos de un minuto.' },
+      { title: 'Un solo dominio', text: 'Next.js reenvía la API a Django, así la sesión vive en una cookie segura HttpOnly, con protección CSRF y sin configurar CORS.' },
+      { title: 'Respaldos que se restauran', text: 'Además del respaldo diario, un workflow semanal guarda un pg_dump cifrado, y la restauración se probó en una base aparte.' },
+    ],
+    stack: garajeStack,
+    demo: 'https://garajeruta.marcovinir.dev/',
+    code: 'https://github.com/marcovinir/garaje-ruta',
+    galleries: [
+      {
+        id: 'web', title: 'La web pública', shots: [
+          { file: 'inicio-1280.jpg', alt: 'Inicio del catálogo con buscador, accesos a autos y repuestos y ofertas', caption: 'Inicio: buscador, autos, repuestos y ofertas.' },
+          { file: 'autos-1280.jpg', alt: 'Listado de autos con filtros', caption: 'Listado de autos con filtros que quedan en la URL para compartir la búsqueda.' },
+          { file: 'ficha-1280.jpg', alt: 'Ficha de un auto con galería, precio y botón de WhatsApp', caption: 'Ficha de un auto: galería, precio en colones y dólares, y consulta por WhatsApp.' },
+        ],
+      },
+      {
+        id: 'panel', title: 'El panel', shots: [
+          { file: 'panel-listado-1280.jpg', alt: 'Tabla de artículos del panel con estados y acciones', caption: 'Artículos con su estado y acciones rápidas: vender, reservar, ocultar y compartir.' },
+          { file: 'panel-formulario-1280.jpg', alt: 'Formulario para publicar un auto con fotos', caption: 'Formulario de un auto: las fotos se comprimen en el navegador y suben a Cloudinary.' },
+          { file: 'reportes-escritorio-claro.jpg', alt: 'Reportes de ventas por mes, más vistos y más consultados', caption: 'Reportes: ventas por mes, días en venta y consultas por WhatsApp.' },
+          { file: 'historial-escritorio-oscuro.jpg', alt: 'Historial de cambios del inventario en modo oscuro', caption: 'Historial de cambios, aquí en modo oscuro.' },
+        ],
+      },
+    ],
+    backTo: '/#fluir',
+  },
   'coffee-tour-pura-vista': {
     name: 'Coffee Tour Pura Vista',
     intro: [
@@ -224,6 +268,49 @@ const es: Record<string, ProjectDetail> = {
 };
 
 const en: Record<string, ProjectDetail> = {
+  'garaje-ruta': {
+    name: 'Garaje Ruta',
+    intro: [
+      'A web catalog and admin dashboard for a fictional lot that sells used cars and auto parts and used to rely on Facebook Marketplace.',
+      'Every car has its own page that shows a photo, title and price when shared on WhatsApp, and buyers can ask about it in one click. From the dashboard you publish with photos taken on your phone, mark items as sold and check reports. All the data is sample data.',
+    ],
+    role: 'I built it end to end: requirements, design, frontend, backend, database, tests and deployment.',
+    features: [
+      'Server-rendered public site with Next.js: home, listings with filters in the URL, typo-tolerant search and a detail page with a gallery.',
+      'Link previews on every detail page (Open Graph with a 1200×630 image) and an “Ask on WhatsApp” button.',
+      'Dashboard for phone and desktop: publish with photos compressed in the browser, sell, reserve, hide and undo.',
+      'Users with roles and permissions enforced by the API, email invitations and a read-only demo user.',
+      'Change history and reports on sales, time on sale and WhatsApp inquiries.',
+      'Over 550 automated tests with pytest, Vitest and Playwright, plus Lighthouse in CI with Accessibility and SEO at 100.',
+    ],
+    challenges: [
+      { title: 'Never overselling', text: 'Each sale locks the row in PostgreSQL; if someone else sold the last unit, the dashboard says so and nothing is oversold.' },
+      { title: 'Fast pages that stay current', text: 'Public pages are cached and Django tells Next.js what changed: a sold car leaves the site in under a minute.' },
+      { title: 'One domain', text: 'Next.js forwards the API to Django, so the session lives in a secure HttpOnly cookie with CSRF protection and no CORS setup.' },
+      { title: 'Backups that restore', text: 'On top of the daily backup, a weekly workflow stores an encrypted pg_dump, and restoring it was tested on a separate database.' },
+    ],
+    stack: garajeStack,
+    demo: 'https://garajeruta.marcovinir.dev/',
+    code: 'https://github.com/marcovinir/garaje-ruta',
+    galleries: [
+      {
+        id: 'web', title: 'The public site', shots: [
+          { file: 'inicio-1280.jpg', alt: 'Catalog home with search, links to cars and parts, and deals', caption: 'Home: search, cars, parts and deals.' },
+          { file: 'autos-1280.jpg', alt: 'Car listing with filters', caption: 'Car listing with filters kept in the URL so the search can be shared.' },
+          { file: 'ficha-1280.jpg', alt: 'Car detail page with gallery, price and WhatsApp button', caption: 'Car detail page: gallery, price in colones and dollars, and WhatsApp inquiries.' },
+        ],
+      },
+      {
+        id: 'panel', title: 'The dashboard', shots: [
+          { file: 'panel-listado-1280.jpg', alt: 'Dashboard table of items with status and actions', caption: 'Items with their status and quick actions: sell, reserve, hide and share.' },
+          { file: 'panel-formulario-1280.jpg', alt: 'Form to publish a car with photos', caption: 'Car form: photos are compressed in the browser and uploaded to Cloudinary.' },
+          { file: 'reportes-escritorio-claro.jpg', alt: 'Reports with monthly sales, most viewed and most asked about', caption: 'Reports: monthly sales, days on sale and WhatsApp inquiries.' },
+          { file: 'historial-escritorio-oscuro.jpg', alt: 'Inventory change history in dark mode', caption: 'Change history, shown here in dark mode.' },
+        ],
+      },
+    ],
+    backTo: '/en/#fluir',
+  },
   'coffee-tour-pura-vista': {
     name: 'Coffee Tour Pura Vista',
     intro: [

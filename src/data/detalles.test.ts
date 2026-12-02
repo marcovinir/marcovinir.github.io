@@ -2,9 +2,9 @@ import { detalles } from './detalles';
 import { areas } from './cv';
 
 const EMOJI = /\p{Extended_Pictographic}/u;
-const SLUGS = ['coffee-tour-pura-vista', 'rivalmon', 'oraadmin-xe', 'pomopet', 'gym-lacobra'];
+const SLUGS = ['garaje-ruta', 'coffee-tour-pura-vista', 'rivalmon', 'oraadmin-xe', 'pomopet', 'gym-lacobra'];
 
-test('los cinco proyectos tienen detalle en los dos idiomas', () => {
+test('los seis proyectos tienen detalle en los dos idiomas', () => {
   expect(Object.keys(detalles.es)).toEqual(SLUGS);
   expect(Object.keys(detalles.en)).toEqual(SLUGS);
 });
@@ -28,10 +28,11 @@ test('galerías esperadas por proyecto', () => {
   expect(g('oraadmin-xe')).toEqual([['app', 10]]);
   expect(g('pomopet')).toEqual([['pantallas', 4], ['mascota', 4]]);
   expect(g('gym-lacobra')).toEqual([['app', 8]]);
+  expect(g('garaje-ruta')).toEqual([['web', 3], ['panel', 4]]);
 });
 
 test('Rivalmon y OraAdmin XE explican sus retos técnicos', () => {
-  for (const slug of ['rivalmon', 'oraadmin-xe', 'pomopet']) {
+  for (const slug of ['rivalmon', 'oraadmin-xe', 'pomopet', 'garaje-ruta']) {
     for (const lang of ['es', 'en'] as const) {
       const c = detalles[lang][slug].challenges ?? [];
       expect(c.length).toBeGreaterThanOrEqual(3);
@@ -78,4 +79,11 @@ test('PomoPet y Gym-LACOBRA dejan claro qué hizo Marco en el equipo', () => {
   expect(gym).toMatch(/equipo/i);
   expect(gym).toMatch(/coach/i);
   expect(gym).toMatch(/Django/);
+});
+
+test('Garaje Ruta deja claro que el negocio es ficticio y lo hizo Marco solo', () => {
+  expect(detalles.es['garaje-ruta'].intro[0]).toMatch(/ficticio/);
+  expect(detalles.en['garaje-ruta'].intro[0]).toMatch(/fictional/);
+  expect(detalles.es['garaje-ruta'].role).toMatch(/punta a punta/);
+  expect(JSON.stringify(detalles.es['garaje-ruta'])).not.toMatch(/Heredia/);
 });

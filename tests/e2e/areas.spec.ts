@@ -5,12 +5,13 @@ test('cuatro áreas con etiquetas y proyectos', async ({ page }) => {
   for (const [id, label] of [['fluir', 'Frontend'], ['cimientos', 'Backend y datos'], ['chispa', 'Tiempo real y juegos'], ['horizonte', 'Cloud y despliegue']]) {
     await expect(page.locator(`#${id} .kicker`)).toContainText(label);
   }
-  await expect(page.locator('#fluir .proj')).toHaveCount(2);
-  await expect(page.locator('#fluir .proj').first()).toContainText('PomoPet');
+  await expect(page.locator('#fluir .proj')).toHaveCount(3);
+  await expect(page.locator('#fluir .proj').first()).toContainText('Garaje Ruta');
+  await expect(page.locator('.proj', { hasText: 'Garaje Ruta' })).not.toContainText('En equipo');
   await expect(page.locator('.proj', { hasText: 'PomoPet' })).toContainText('En equipo');
   await expect(page.locator('.proj', { hasText: 'OraAdmin XE' })).toContainText('En equipo');
   await expect(page.locator('.proj', { hasText: 'Rivalmon' })).not.toContainText('En equipo');
-  await expect(page.locator('#horizonte .chip')).toHaveText(['AWS EC2', 'AWS RDS', 'SSH', 'Render', 'Cloudinary', 'GitHub Actions', 'GitHub Pages']);
+  await expect(page.locator('#horizonte .chip')).toHaveText(['AWS EC2', 'AWS RDS', 'SSH', 'Vercel', 'Render', 'Cloudinary', 'GitHub Actions', 'GitHub Pages']);
 });
 
 test('sin scroll horizontal en móvil', async ({ page }) => {

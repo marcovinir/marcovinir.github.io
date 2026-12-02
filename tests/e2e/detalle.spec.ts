@@ -69,6 +69,7 @@ test('Ver detalles se ve como botón y va primero', async ({ page }) => {
 });
 
 for (const p of [
+  { slug: 'garaje-ruta', name: 'Garaje Ruta', area: 'fluir', shots: 4, gallery: 'panel', en: 'Technical challenges' },
   { slug: 'rivalmon', name: 'Rivalmon', area: 'chispa', shots: 6, gallery: 'juego', en: 'Technical challenges' },
   { slug: 'oraadmin-xe', name: 'OraAdmin XE', area: 'cimientos', shots: 10, gallery: 'app', en: 'Technical challenges' },
 ]) {

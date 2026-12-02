@@ -14,7 +14,7 @@ test('cuatro áreas en orden', () => {
   expect(areas.map(a => a.id)).toEqual(['fluir', 'cimientos', 'chispa', 'horizonte']);
 });
 test('proyectos por área', () => {
-  expect(areas[0].projects.map(p => p.name)).toEqual(['PomoPet', 'Gym-LACOBRA']);
+  expect(areas[0].projects.map(p => p.name)).toEqual(['Garaje Ruta', 'PomoPet', 'Gym-LACOBRA']);
   expect(areas[1].projects.map(p => p.name)).toEqual(['OraAdmin XE', 'Coffee Tour Pura Vista']);
   expect(areas[2].projects.map(p => p.name)).toEqual(['Rivalmon']);
   expect(areas[3].projects.map(p => p.name)).toEqual(['marcovinir.dev']);
@@ -74,6 +74,7 @@ test('enlaces de demo y código de cada proyecto', () => {
     'Gym-LACOBRA': { demo: undefined, code: 'https://github.com/You9123/Gym-LACOBRA' },
     'OraAdmin XE': { demo: undefined, code: 'https://github.com/marcovinir/oraadmin-xe' },
     'Coffee Tour Pura Vista': { demo: 'https://zagala.marcovinir.dev/', code: undefined },
+    'Garaje Ruta': { demo: 'https://garajeruta.marcovinir.dev/', code: 'https://github.com/marcovinir/garaje-ruta' },
     'Rivalmon': { demo: 'https://rivalmon.marcovinir.dev/', code: 'https://github.com/marcovinir/rivalmon' },
     'marcovinir.dev': { demo: 'https://marcovinir.dev/', code: 'https://github.com/marcovinir/marcovinir.github.io' },
   });

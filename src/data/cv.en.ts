@@ -68,8 +68,9 @@ export const areas: Area[] = [
     id: 'fluir', label: 'Frontend', number: '01',
     titleLine1: 'Interfaces that', titleLine2: 'move with you.',
     text: 'Fast, accessible frontends with animations that feel natural.',
-    skills: ['React', 'Vue', 'TypeScript', 'Astro', 'Vite'],
+    skills: ['React', 'Next.js', 'Vue', 'TypeScript', 'Astro', 'Vite'],
     projects: [
+      { name: 'Garaje Ruta', summary: 'Used car and auto parts catalog with an admin dashboard', stack: 'Next.js + Django + PostgreSQL', demo: 'https://garajeruta.marcovinir.dev/', code: 'https://github.com/marcovinir/garaje-ruta', team: false, detail: 'garaje-ruta' },
       { name: 'PomoPet', summary: 'Gamified platform for time management and studying', stack: 'Vue 3 + FastAPI + PostgreSQL + Docker', code: 'https://github.com/You9123/PomoPet', team: true, detail: 'pomopet' },
       { name: 'Gym-LACOBRA', summary: 'Web app to manage a gym', stack: 'React + Django', code: 'https://github.com/You9123/Gym-LACOBRA', team: true, detail: 'gym-lacobra' },
     ],
@@ -100,7 +101,7 @@ export const areas: Area[] = [
     id: 'horizonte', label: 'Cloud & deployment', number: '04',
     titleLine1: 'From code', titleLine2: 'to the cloud.',
     text: 'Automated deployments, CI and cloud services so your project reaches everyone.',
-    skills: ['AWS EC2', 'AWS RDS', 'SSH', 'Render', 'Cloudinary', 'GitHub Actions', 'GitHub Pages'],
+    skills: ['AWS EC2', 'AWS RDS', 'SSH', 'Vercel', 'Render', 'Cloudinary', 'GitHub Actions', 'GitHub Pages'],
     projects: [
       { name: 'marcovinir.dev', summary: 'This portfolio: tests, PDF résumé and automatic publishing on every change', stack: 'Astro + GitHub Actions + GitHub Pages + Playwright', demo: 'https://marcovinir.dev/', code: 'https://github.com/marcovinir/marcovinir.github.io', team: false },
     ],
@@ -116,10 +117,10 @@ export const certifications: Certification[] = [
 /** Resumen rápido para reclutadores: con qué trabajo, por categoría. */
 export const toolbox: { label: string; items: string[] }[] = [
   { label: 'Languages', items: ['TypeScript', 'JavaScript', 'Java', 'Python', 'C#', 'SQL'] },
-  { label: 'Frontend', items: ['React', 'Vue', 'Astro', 'Vite', 'Three.js'] },
+  { label: 'Frontend', items: ['React', 'Next.js', 'Vue', 'Astro', 'Vite', 'Three.js'] },
   { label: 'Backend', items: ['Spring Boot', 'Django', 'FastAPI', 'Express', 'Socket.io', '.NET 8'] },
   { label: 'Data', items: ['PostgreSQL', 'Neon', 'Oracle', 'Prisma', 'Flyway'] },
-  { label: 'Cloud & deployment', items: ['AWS (EC2, RDS)', 'Render', 'Cloudinary', 'Docker', 'GitHub Actions', 'GitHub Pages'] },
+  { label: 'Cloud & deployment', items: ['AWS (EC2, RDS)', 'Vercel', 'Render', 'Cloudinary', 'Docker', 'GitHub Actions', 'GitHub Pages'] },
   { label: 'Tools', items: ['Git', 'GitHub', 'Claude Code', 'Agents', 'MCP', 'Vitest', 'Playwright'] },
 ];
 
