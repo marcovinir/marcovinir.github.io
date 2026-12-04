@@ -34,3 +34,23 @@ test('servicios sin scroll horizontal en el celular', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('quiz: 4 preguntas y un resumen con el paquete recomendado', async ({ page }) => {
+  await page.goto('/servicios/');
+  const quiz = page.locator('#quiz');
+  await expect(quiz).toBeVisible();
+  await expect(quiz.locator('.step:visible .progress')).toHaveText('Pregunta 1 de 4');
+  await quiz.getByRole('button', { name: /Vendo productos/ }).click();
+  await quiz.getByRole('button', { name: /Solo por Facebook/ }).click();
+  await quiz.getByRole('button', { name: '← Anterior' }).click();
+  await quiz.getByRole('button', { name: /Solo por Facebook/ }).click();
+  await quiz.getByRole('button', { name: /Ya lo intenté/ }).click();
+  await quiz.getByRole('button', { name: /Recibir más consultas/ }).click();
+  await expect(quiz.locator('.result-title')).toHaveText('Te recomiendo: Catálogo con WhatsApp');
+  await expect(quiz.locator('.result-price')).toContainText('350 000');
+  await expect(quiz.locator('.notes li')).toHaveCount(2);
+  await expect(quiz.locator('.result-wa')).toHaveAttribute('href', /wa\.me\/50686877280\?text=.*una%20tienda/);
+  await expect(quiz.locator('.result-see')).toHaveAttribute('href', '#paquete-catalogo');
+  await quiz.getByRole('button', { name: 'Volver a empezar' }).click();
+  await expect(quiz.locator('.step:visible .progress')).toHaveText('Pregunta 1 de 4');
+});

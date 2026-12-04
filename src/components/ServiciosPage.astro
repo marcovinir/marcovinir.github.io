@@ -4,6 +4,7 @@ import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import LangSwitch from './LangSwitch.astro';
 import Footer from './Footer.astro';
+import QuizServicios from './QuizServicios.astro';
 import { cvData, type Lang } from '../data';
 import { servicios, serviciosPath, enlaceWhatsapp, colones } from '../data/servicios';
 
@@ -34,6 +35,8 @@ const arrow = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true
       </div>
       <ul class="trust">{s.trust.map(t => <li>{t}</li>)}</ul>
     </header>
+
+    <QuizServicios lang={lang} />
 
     <section id="paquetes" class="block">
       <h2>{s.packagesTitle}</h2>
@@ -136,6 +139,8 @@ const arrow = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true
 
   .paquetes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 28px; }
   .paquete { position: relative; display: flex; flex-direction: column; padding: 26px 26px 24px; border-radius: 20px; border: 1px solid #ffffff1a; background: linear-gradient(135deg, #ffffff0b, #ffffff02); }
+  .paquete { transition: box-shadow .4s, border-color .4s; }
+  .paquete.highlight { border-color: #34d399; box-shadow: 0 0 0 3px #34d39955, 0 20px 60px #34d39922; }
   .paquete.featured { border-color: #34d39980; box-shadow: 0 0 0 1px #34d39933, 0 20px 60px #34d39914; }
   .badge { position: absolute; top: -12px; left: 24px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--accent); color: #04170f; }
   .paquete h3 { font-size: 22px; letter-spacing: -.01em; }
