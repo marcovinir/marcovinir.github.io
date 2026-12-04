@@ -1,14 +1,17 @@
 ---
 import { cvData, type Lang } from '../data';
+import { serviciosPath } from '../data/servicios';
 interface Props { lang?: Lang }
 const { lang = 'es' } = Astro.props;
 const { person } = cvData(lang);
 
+const services = lang === 'en' ? 'Services' : 'Servicios';
 const year = new Date().getFullYear();
 ---
 
 <footer>
   <span>{year} · {person.name}</span>
+  <a href={serviciosPath(lang)}>{services}</a>
   <a href={person.github} target="_blank" rel="noopener">GitHub</a>
   <a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
 </footer>
