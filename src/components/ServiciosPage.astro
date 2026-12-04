@@ -64,6 +64,8 @@ const arrow = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true
         ))}
       </div>
 
+      <p class="time-note">{s.timeNote}</p>
+
       <div class="extras">
         <h3>{s.extrasTitle}</h3>
         <ul>{s.extras.map(e => <li>{e}</li>)}</ul>
@@ -154,7 +156,8 @@ const arrow = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true
   .cta.ask :global(svg) { color: var(--wa); }
   .cta.ask:hover { border-color: var(--wa); box-shadow: 0 10px 30px #25d36622; }
 
-  .extras { margin-top: 28px; padding: 22px 26px; border-radius: 16px; border: 1px dashed #ffffff26; }
+  .time-note { margin-top: 20px; color: var(--muted); font-size: 14px; }
+  .extras { margin-top: 20px; padding: 22px 26px; border-radius: 16px; border: 1px dashed #ffffff26; }
   .extras h3 { font-size: 17px; }
   .extras ul { margin-top: 10px; padding-left: 20px; color: var(--muted); line-height: 1.7; font-size: 15px; }
 

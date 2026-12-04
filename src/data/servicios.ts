@@ -30,6 +30,7 @@ export type Servicios = {
   fromLabel: string;
   quoteLabel: string;
   timeLabel: string;
+  timeNote: string;
   exampleLabel: string;
   featuredLabel: string;
   askLabel: string;
@@ -85,6 +86,7 @@ const es: Servicios = {
   fromLabel: 'Desde',
   quoteLabel: 'Se cotiza',
   timeLabel: 'Entrega',
+  timeNote: 'Los tiempos de entrega son aproximados: según el proyecto, pueden ser menores.',
   exampleLabel: 'Ver ejemplo',
   featuredLabel: 'El más pedido',
   askLabel: 'Consultar',
@@ -128,7 +130,7 @@ const es: Servicios = {
         'Resumen de reservas y clientes del mes.',
       ],
       from: 400000,
-      time: '4 a 6 semanas',
+      time: '3 a 5 semanas',
       example: { name: 'Coffee Tour Pura Vista', alt: 'Página de Coffee Tour Pura Vista con su tienda de café y reservas', ...coffee },
     },
     {
@@ -195,6 +197,7 @@ const en: Servicios = {
   fromLabel: 'From',
   quoteLabel: 'Quoted',
   timeLabel: 'Delivery',
+  timeNote: 'Delivery times are estimates: depending on the project, they can be shorter.',
   exampleLabel: 'See example',
   featuredLabel: 'Most requested',
   askLabel: 'Ask about it',
@@ -238,7 +241,7 @@ const en: Servicios = {
         'A monthly summary of bookings and customers.',
       ],
       from: 400000,
-      time: '4 to 6 weeks',
+      time: '3 to 5 weeks',
       example: { name: 'Coffee Tour Pura Vista', alt: 'Coffee Tour Pura Vista website with its coffee shop and bookings', ...coffee, href: '/en/projects/coffee-tour-pura-vista/' },
     },
     {

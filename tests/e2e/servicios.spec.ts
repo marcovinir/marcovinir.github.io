@@ -8,6 +8,8 @@ test('servicios en español: paquetes, WhatsApp y ejemplos', async ({ page }) =>
   await expect(page.locator('#paquete-pagina .price')).toContainText('₡120 000');
   await expect(page.locator('#paquete-medida .price')).toContainText('Se cotiza');
   await expect(page.locator('#paquete-catalogo .badge')).toBeVisible();
+  await expect(page.locator('#paquete-reservas .time')).toContainText('3 a 5 semanas');
+  await expect(page.locator('.time-note')).toContainText('aproximados');
   const consulta = page.locator('#paquete-catalogo').getByRole('link', { name: /Consultar/ });
   await expect(consulta).toHaveAttribute('href', /^https:\/\/wa\.me\/50686877280\?text=.*Cat%C3%A1logo/);
   await expect(page.locator('#paquete-catalogo .example')).toHaveAttribute('href', '/proyectos/garaje-ruta/');
